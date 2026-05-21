@@ -1,0 +1,21 @@
+# Render manifest for backend (optional)
+# To deploy the backend on Render using the repo's main branch, review and import this manifest in Render.
+
+services:
+  - type: web
+    name: pvventure-backend
+    env: node
+    plan: free
+    repo: https://github.com/ayibapreye03-lab/Preye
+    branch: main
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_EMAIL
+        value: preyeomoda96@gmail.com
+      - key: FROM_EMAIL
+        value: noreply@pvventure.com
+      - key: WHATSAPP_NUMBER
+        value: "+2349067500968"
